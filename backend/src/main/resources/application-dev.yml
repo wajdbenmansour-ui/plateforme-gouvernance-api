@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    # Base PostgreSQL locale, administrée via pgAdmin.
+    # Créer au préalable la base "platform_db" dans pgAdmin (ou laisser
+    # createDatabaseIfNotExist ci-dessous ne fonctionne PAS avec Postgres :
+    # contrairement à MySQL, Postgres exige que la base existe déjà).
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/platform_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          lob:
+            non_contextual_creation: true

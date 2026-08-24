@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/platform_db}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate   # en prod : le schéma doit déjà exister (voir schema-reference-postgres.sql)
+    show-sql: false
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration-ms: ${JWT_EXPIRATION_MS:3600000}
+
+wso2:
+  enabled: true
+  base-url: ${WSO2_BASE_URL}
+  publisher-username: ${WSO2_PUBLISHER_USERNAME}
+  publisher-password: ${WSO2_PUBLISHER_PASSWORD}
+
+logging:
+  level:
+    org.springframework.security: WARN
+    com.banque: INFO

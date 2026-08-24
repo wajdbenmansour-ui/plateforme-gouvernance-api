@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: platform-governance
+  profiles:
+    active: dev
+
+server:
+  port: ${SERVER_PORT:8081}
+
+jwt:
+  secret: ${JWT_SECRET:CeciEstUneCleSecreteDeDeveloppementAChangerEnProductionAbsolumentAvant4}
+  expiration-ms: 3600000 # 1 heure
+
+# --- Intégration WSO2 API Manager (Publisher REST v4) ---
+# enabled=true : appels réels vers /api/am/publisher/v4/apis
+# enabled=false : simulation locale uniquement
+wso2:
+  enabled: ${WSO2_ENABLED:true}
+  base-url: ${WSO2_BASE_URL:https://localhost:9443}
+  publisher-username: ${WSO2_PUBLISHER_USERNAME:admin}
+  publisher-password: ${WSO2_PUBLISHER_PASSWORD:admin}
+  # Optionnel : fournir un client déjà enregistré pour sauter le DCR
+  # client-id: ${WSO2_CLIENT_ID:}
+  # client-secret: ${WSO2_CLIENT_SECRET:}
+  grant-type: ${WSO2_GRANT_TYPE:password}
+  scopes: ${WSO2_SCOPES:apim:api_view apim:api_create apim:api_publish apim:api_delete apim:subscribe apim:tier_view}
+  dcr-path: ${WSO2_DCR_PATH:/client-registration/v0.17/register}
+  sync-cron: "0 */15 * * * *"
+  trust-all-certs: true
+
+logging:
+  level:
+    org.springframework.security: INFO
+    com.banque: DEBUG
+    com.banque.wso2: DEBUG
